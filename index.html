@@ -3,21 +3,88 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
     <title>Roshan Giri — Aerospace Engineering &amp; Visual Design Portfolio</title>
-    <link rel="icon" type="image/png" href="favicon.png" />
-    <link rel="preload" as="image" href="assets/roshangiri-hero.png" fetchpriority="high" />
-    <!-- Google Fonts fallbacks -->
+    <meta
+      name="description"
+      content="Roshan Giri — final-year aerospace engineering student and visual designer. CAD/CAE, flow simulation, structures, UI/UX and brand work."
+    />
+    <meta name="author" content="Roshan Giri" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#2a56fb" />
+    <link rel="canonical" href="https://roshangiri.com/" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Roshan Giri" />
+    <meta
+      property="og:title"
+      content="Roshan Giri — Aerospace Engineering &amp; Visual Design Portfolio"
+    />
+    <meta
+      property="og:description"
+      content="Final-year aerospace engineering student and visual designer. CAD/CAE, flow simulation, structures, UI/UX and brand work."
+    />
+    <meta property="og:url" content="https://roshangiri.com/" />
+    <meta property="og:image" content="https://roshangiri.com/assets/social/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Roshan Giri — Aerospace Engineering and Visual Design" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Icons / manifest -->
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <!-- Performance -->
+    <link
+      rel="preload"
+      as="image"
+      href="assets/images/hero-sticker.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Montserrat:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@400;600&family=Unbounded:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Montserrat:wght@400;600;700&family=Outfit:wght@400&family=Unbounded:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/sticker-peel.css" />
+    <script src="js/sticker-peel.js" defer></script>
+    <script src="js/main.js" defer></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Roshan Giri",
+        "url": "https://roshangiri.com/",
+        "image": "https://roshangiri.com/assets/social/og-image.png",
+        "jobTitle": "Aerospace Engineering Student",
+        "description": "Final-year aerospace engineering student and visual designer.",
+        "knowsAbout": [
+          "Aerospace engineering",
+          "CAD",
+          "CFD",
+          "Structural analysis",
+          "UI/UX design",
+          "Brand design"
+        ]
+      }
+    </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <noscript>
+      <p class="noscript-note">
+        This portfolio uses JavaScript for its scroll animations. Everything still works without it,
+        but some sections will look static. Email:
+        <a href="mailto:hello@roshangiri.com">hello@roshangiri.com</a>
+      </p>
+    </noscript>
     <div
       class="site-loader"
       role="progressbar"
@@ -32,15 +99,14 @@
         </svg>
         <span class="loader-progress">0%</span>
       </div>
-      <div class="loader-wipe" aria-hidden="true"></div>
     </div>
-    <main>
+    <main id="main" tabindex="-1">
       <!-- Navigation -->
       <nav class="site-nav" aria-label="Primary navigation">
         <div class="nav-tabs">
-          <button class="active" aria-current="true" data-nav="home" type="button">Home</button>
-          <button data-nav="projects" type="button">Work</button>
-          <button data-nav="contact" type="button">Contact</button>
+          <a class="active" aria-current="true" href="#home" data-nav="home">Home</a>
+          <a href="#projects" data-nav="projects">Work</a>
+          <a href="#contact" data-nav="contact">Contact</a>
         </div>
         <button
           class="cv-button"
@@ -63,7 +129,9 @@
             stroke-linejoin="round"
             aria-hidden="true"
           >
-            <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+            <path
+              d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+            />
             <path d="M14 2v5a1 1 0 0 0 1 1h5" />
             <path d="M16 22a4 4 0 0 0-8 0" />
             <circle cx="12" cy="15" r="3" />
@@ -78,7 +146,8 @@
           <h1>
             <span class="hero-word hero-word--ink">
               <span>Roshan</span>
-            </span> <span class="hero-word">
+            </span>
+            <span class="hero-word">
               <span>Giri</span>
             </span>
           </h1>
@@ -91,11 +160,7 @@
             bringing an engineer's precision to every part and a designer's eye to every pixel.
           </p>
           <div class="hero-actions">
-            <button
-              class="action-button action-button--solid"
-              data-jump="aerospace"
-              type="button"
-            >
+            <button class="action-button action-button--solid" data-jump="aerospace" type="button">
               <span>Explore My Work</span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -115,13 +180,23 @@
             </button>
           </div>
         </div>
-        <img
-          class="portrait"
-          src="assets/roshangiri-hero.png"
-          alt="Portrait of Roshan Giri"
-          fetchpriority="high"
-          decoding="async"
-        />
+        <div
+          class="portrait sticker-stage"
+          data-sticker-peel
+          data-bounds=".hero"
+          data-mask="data:image/webp;base64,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/StX8xIX1m0ZCVFhAwBWUDggZgIAAPBGAJ0BKuABngI+bTaZSaQjIqEgCACADYlpbuF3YRtACewD32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych76wAD+/+sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          data-shape="40,56,AAAzwAAAAP/4AAAB//wAAAP//wAAA///AAAH//8AAA///4AAD///gAAP//8AAA///wAAD///AAAH//4AAAf//AAAD//8AAAP//wAAD///AAAf//8AAB///wAAP///AAA///8AAH///gAAf//+AAD///wAAP//+AAB///4AAP///gAB////AAH////AA////+AD////4Af////wB/////gH////+Af////8D/////4P/////g//////D/////+P/////8//////7//////v///////////////////////////////////////////////////////////3//////f////w5////gAH///AAAP/+AAAAf/AAAAA=="
+        >
+          <img
+            class="sticker-art"
+            src="assets/images/hero-sticker.webp"
+            alt="Illustrated portrait of Roshan Giri in a hoodie, drawn as a die-cut sticker"
+            width="1200"
+            height="1675"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
       </section>
 
       <!-- Service 1: Aerospace Engineering -->
@@ -187,7 +262,7 @@
                     />
                     <img
                       alt="A blended-wing aircraft concept flying above the clouds"
-                      src="assets/6272d.png"
+                      src="assets/images/blended-wing-concept.webp"
                     />
                   </template>
                   <div class="service-caption" aria-live="polite">
@@ -206,29 +281,49 @@
               <span class="detail-rule"><i></i></span>
               <ul>
                 <li>
-                  <button class="is-active" aria-current="step" data-step="0" type="button">
+                  <button
+                    class="is-active"
+                    aria-current="step"
+                    data-step="0"
+                    data-caption="Parametric models built for analysis from day one."
+                    type="button"
+                  >
                     CAD &amp; CAE Modelling
                   </button>
                 </li>
                 <li>
-                  <button data-step="1" type="button">Flow Simulation</button>
+                  <button
+                    data-step="1"
+                    data-caption="CFD studies that show how air really moves."
+                    type="button"
+                  >
+                    Flow Simulation
+                  </button>
                 </li>
                 <li>
-                  <button data-step="2" type="button">Technical Research</button>
+                  <button
+                    data-step="2"
+                    data-caption="Digging into propulsion, materials and test data."
+                    type="button"
+                  >
+                    Technical Research
+                  </button>
                 </li>
                 <li>
-                  <button data-step="3" type="button">Concept Design</button>
+                  <button
+                    data-step="3"
+                    data-caption="Bold ideas, sketched, rendered and sanity-checked."
+                    type="button"
+                  >
+                    Concept Design
+                  </button>
                 </li>
               </ul>
             </div>
           </div>
 
           <div class="service-cta service-cta--bottom">
-            <button
-              class="action-button action-button--light"
-              data-jump="projects"
-              type="button"
-            >
+            <button class="action-button action-button--light" data-jump="projects" type="button">
               <span>See Engineering Work</span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -343,29 +438,49 @@
               <span class="detail-rule"><i></i></span>
               <ul>
                 <li>
-                  <button class="is-active" aria-current="step" data-step="0" type="button">
+                  <button
+                    class="is-active"
+                    aria-current="step"
+                    data-step="0"
+                    data-caption="Flows and interfaces people understand at a glance."
+                    type="button"
+                  >
                     UI/UX Design
                   </button>
                 </li>
                 <li>
-                  <button data-step="1" type="button">Brand Identity</button>
+                  <button
+                    data-step="1"
+                    data-caption="Marks and systems with a clear point of view."
+                    type="button"
+                  >
+                    Brand Identity
+                  </button>
                 </li>
                 <li>
-                  <button data-step="2" type="button">Graphic Design</button>
+                  <button
+                    data-step="2"
+                    data-caption="Posters, social and print that earn a second look."
+                    type="button"
+                  >
+                    Graphic Design
+                  </button>
                 </li>
                 <li>
-                  <button data-step="3" type="button">Pitch Decks</button>
+                  <button
+                    data-step="3"
+                    data-caption="Stories that help founders win the room."
+                    type="button"
+                  >
+                    Pitch Decks
+                  </button>
                 </li>
               </ul>
             </div>
           </div>
 
           <div class="service-cta service-cta--bottom">
-            <button
-              class="action-button action-button--solid"
-              data-jump="projects"
-              type="button"
-            >
+            <button class="action-button action-button--solid" data-jump="projects" type="button">
               <span>See Design Work</span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -406,7 +521,7 @@
               <h2>Projects worth bragging about</h2>
               <p>
                 Coursework, competition entries and personal projects I've designed, simulated and
-                shipped — keep scrolling to fly through them.
+                shipped — keep scrolling, swiping or dragging sideways to fly through them.
               </p>
             </div>
             <div class="projects-progress" aria-hidden="true">
@@ -422,7 +537,12 @@
             <div class="project-rail">
               <!-- Card 1 -->
               <article class="project-card">
-                <img alt="Blended-wing aircraft above the clouds" loading="lazy" decoding="async" src="assets/6272d.png" />
+                <img
+                  alt="Blended-wing aircraft above the clouds"
+                  loading="lazy"
+                  decoding="async"
+                  src="assets/images/blended-wing-concept.webp"
+                />
                 <span class="project-index">01</span>
                 <div class="project-label">
                   <h3>Blended-Wing Concept</h3>
@@ -477,7 +597,7 @@
                   alt="Design workspace with aviation campaign artwork"
                   loading="lazy"
                   decoding="async"
-                  src="assets/8f103.png"
+                  src="assets/images/higher-tomorrow-campaign.webp"
                 />
                 <span class="project-index">05</span>
                 <div class="project-label">
@@ -534,12 +654,8 @@
                     stroke-linejoin="round"
                     aria-hidden="true"
                   >
-                    <path
-                      d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2z"
-                    />
-                    <path
-                      d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"
-                    />
+                    <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2z" />
+                    <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" />
                   </svg>
                 </button>
               </div>
@@ -556,8 +672,17 @@
               <span class="about-line" data-reveal>
                 <span class="about-word">Engineer</span>
                 <!-- Pixel Art Cloud Mark -->
-                <button class="cloud-flight-trigger" type="button" aria-label="Open animated flight scene">
-                  <svg id="cloud-mark-source" aria-hidden="true" class="cloud-mark" viewBox="0 0 16 16">
+                <button
+                  class="cloud-flight-trigger"
+                  type="button"
+                  aria-label="Open Learn Aircraft 3D flight simulator"
+                >
+                  <svg
+                    id="cloud-mark-source"
+                    aria-hidden="true"
+                    class="cloud-mark"
+                    viewBox="0 0 16 16"
+                  >
                     <defs>
                       <clipPath id="cloud-clip">
                         <rect height="16" width="16" />
@@ -566,16 +691,34 @@
                     <g id="cloud-mark-art" clip-path="url(#cloud-clip)">
                       <rect fill="#2a56fb" height="16" width="16" />
                       <g class="cloud-far">
-                        <path d="M-15 3h4v1h-4zM-6 8h5v1h-5zM-12 14h4v1h-4zM1 3h4v1h-4zM10 8h5v1h-5zM4 14h4v1h-4zM17 3h4v1h-4zM26 8h5v1h-5zM20 14h4v1h-4z" fill="#5c7ffb" />
-                        <path d="M-14 1h2v1h-2zM-15 2h4v1h-4zM-5 5h2v1h-2zM-6 6h5v1h-5zM-7 7h7v1h-7zM-11 12h2v1h-2zM-12 13h4v1h-4zM2 1h2v1h-2zM1 2h4v1h-4zM11 5h2v1h-2zM10 6h5v1h-5zM9 7h7v1h-7zM5 12h2v1h-2zM4 13h4v1h-4zM18 1h2v1h-2zM17 2h4v1h-4zM27 5h2v1h-2zM26 6h5v1h-5zM25 7h7v1h-7zM21 12h2v1h-2zM20 13h4v1h-4z" fill="#6f8ffc" />
+                        <path
+                          d="M-15 3h4v1h-4zM-6 8h5v1h-5zM-12 14h4v1h-4zM1 3h4v1h-4zM10 8h5v1h-5zM4 14h4v1h-4zM17 3h4v1h-4zM26 8h5v1h-5zM20 14h4v1h-4z"
+                          fill="#5c7ffb"
+                        />
+                        <path
+                          d="M-14 1h2v1h-2zM-15 2h4v1h-4zM-5 5h2v1h-2zM-6 6h5v1h-5zM-7 7h7v1h-7zM-11 12h2v1h-2zM-12 13h4v1h-4zM2 1h2v1h-2zM1 2h4v1h-4zM11 5h2v1h-2zM10 6h5v1h-5zM9 7h7v1h-7zM5 12h2v1h-2zM4 13h4v1h-4zM18 1h2v1h-2zM17 2h4v1h-4zM27 5h2v1h-2zM26 6h5v1h-5zM25 7h7v1h-7zM21 12h2v1h-2zM20 13h4v1h-4z"
+                          fill="#6f8ffc"
+                        />
                       </g>
                       <g class="cloud-mid">
-                        <path d="M-5 3h5v1h-5zM-14 10h5v1h-5zM11 3h5v1h-5zM2 10h5v1h-5zM27 3h5v1h-5zM18 10h5v1h-5z" fill="#9fb3fd" />
-                        <path d="M-4 0h2v1h-2zM-5 1h5v1h-5zM-6 2h7v1h-7zM-13 7h2v1h-2zM-14 8h5v1h-5zM-15 9h7v1h-7zM12 0h2v1h-2zM11 1h5v1h-5zM10 2h7v1h-7zM3 7h2v1h-2zM2 8h5v1h-5zM1 9h7v1h-7zM28 0h2v1h-2zM27 1h5v1h-5zM26 2h7v1h-7zM19 7h2v1h-2zM18 8h5v1h-5zM17 9h7v1h-7z" fill="#c6d2fe" />
+                        <path
+                          d="M-5 3h5v1h-5zM-14 10h5v1h-5zM11 3h5v1h-5zM2 10h5v1h-5zM27 3h5v1h-5zM18 10h5v1h-5z"
+                          fill="#9fb3fd"
+                        />
+                        <path
+                          d="M-4 0h2v1h-2zM-5 1h5v1h-5zM-6 2h7v1h-7zM-13 7h2v1h-2zM-14 8h5v1h-5zM-15 9h7v1h-7zM12 0h2v1h-2zM11 1h5v1h-5zM10 2h7v1h-7zM3 7h2v1h-2zM2 8h5v1h-5zM1 9h7v1h-7zM28 0h2v1h-2zM27 1h5v1h-5zM26 2h7v1h-7zM19 7h2v1h-2zM18 8h5v1h-5zM17 9h7v1h-7z"
+                          fill="#c6d2fe"
+                        />
                       </g>
                       <g class="cloud-near">
-                        <path d="M-9 14h7v1h-7zM-3 6h4v1h-4zM7 14h7v1h-7zM13 6h4v1h-4zM23 14h7v1h-7zM29 6h4v1h-4z" fill="#c6d2fe" />
-                        <path d="M-8 10h3v1h-3zM-9 11h6v1h-6zM-10 12h9v1h-9zM-10 13h9v1h-9zM-2 4h2v1h-2zM-3 5h4v1h-4zM8 10h3v1h-3zM7 11h6v1h-6zM6 12h9v1h-9zM6 13h9v1h-9zM14 4h2v1h-2zM13 5h4v1h-4zM24 10h3v1h-3zM23 11h6v1h-6zM22 12h9v1h-9zM22 13h9v1h-9zM30 4h2v1h-2zM29 5h4v1h-4z" fill="#ffffff" />
+                        <path
+                          d="M-9 14h7v1h-7zM-3 6h4v1h-4zM7 14h7v1h-7zM13 6h4v1h-4zM23 14h7v1h-7zM29 6h4v1h-4z"
+                          fill="#c6d2fe"
+                        />
+                        <path
+                          d="M-8 10h3v1h-3zM-9 11h6v1h-6zM-10 12h9v1h-9zM-10 13h9v1h-9zM-2 4h2v1h-2zM-3 5h4v1h-4zM8 10h3v1h-3zM7 11h6v1h-6zM6 12h9v1h-9zM6 13h9v1h-9zM14 4h2v1h-2zM13 5h4v1h-4zM24 10h3v1h-3zM23 11h6v1h-6zM22 12h9v1h-9zM22 13h9v1h-9zM30 4h2v1h-2zM29 5h4v1h-4z"
+                          fill="#ffffff"
+                        />
                       </g>
                     </g>
                   </svg>
@@ -588,9 +731,9 @@
             </h2>
             <p data-reveal="self">
               I'm an aerospace engineering student based in Nepal who never stopped sketching. My
-              work lives where analysis meets aesthetics — I run simulations to understand how things
-              behave, then design how they should look and feel. Now I'm looking for an internship or
-              graduate role where I can learn fast and add a little lift from day one.
+              work lives where analysis meets aesthetics — I run simulations to understand how
+              things behave, then design how they should look and feel. Now I'm looking for an
+              internship or graduate role where I can learn fast and add a little lift from day one.
             </p>
           </div>
 
@@ -675,8 +818,8 @@
         <div class="cv-dialog-actions">
           <a
             class="cv-download"
-            href="assets/RoshanGiri_CV_August2026.pdf"
-            download="RoshanGiri_CV_August2026.pdf"
+            href="assets/cv/RoshanGiri_CV.pdf"
+            download="RoshanGiri_CV.pdf"
             aria-label="Download Roshan Giri CV"
           >
             <svg
@@ -717,65 +860,47 @@
       </header>
       <iframe
         class="cv-viewer"
-        src="assets/RoshanGiri_CV_August2026.pdf#view=FitH"
+        data-src="assets/cv/RoshanGiri_CV.pdf"
         title="Roshan Giri CV"
       ></iframe>
+      <div class="cv-fallback" hidden>
+        <h3>My CV is being updated</h3>
+        <p>
+          The latest version isn't available to preview right now. Email me and I'll send it over.
+        </p>
+        <a
+          class="action-button action-button--solid"
+          href="mailto:hello@roshangiri.com?subject=CV%20request"
+          >Request my CV</a
+        >
+      </div>
     </dialog>
-    <div class="flight-scene" aria-hidden="true">
-      <svg class="flight-art-defs" aria-hidden="true" focusable="false">
-        <defs>
-          <symbol id="flight-cloud-art" viewBox="0 0 64 32" shape-rendering="crispEdges">
-            <rect x="4" y="20" width="56" height="8" fill="#9fb3fd" />
-            <rect x="8" y="16" width="48" height="8" fill="#ffffff" />
-            <rect x="16" y="12" width="36" height="8" fill="#ffffff" />
-            <rect x="23" y="8" width="24" height="8" fill="#ffffff" />
-            <rect x="30" y="4" width="12" height="8" fill="#ffffff" />
-            <rect x="13" y="14" width="8" height="3" fill="#e1e9ff" />
-            <rect x="40" y="10" width="8" height="3" fill="#e1e9ff" />
-          </symbol>
-          <symbol id="flight-aircraft-art" viewBox="0 0 48 16" shape-rendering="crispEdges">
-            <g fill="#ffffff">
-              <rect x="4" y="7" width="37" height="3" />
-              <rect x="14" y="4" width="15" height="2" />
-              <rect x="20" y="1" width="9" height="6" />
-              <rect x="14" y="10" width="15" height="2" />
-              <rect x="20" y="10" width="9" height="5" />
-              <rect x="6" y="5" width="5" height="2" />
-              <rect x="7" y="3" width="4" height="4" />
-              <rect x="6" y="10" width="5" height="2" />
-              <rect x="7" y="10" width="4" height="3" />
-            </g>
-            <rect x="40" y="6" width="7" height="5" fill="#fdb21b" />
-          </symbol>
-        </defs>
-      </svg>
-      <svg class="flight-cloud flight-cloud--a" viewBox="0 0 64 32">
-        <use href="#flight-cloud-art" />
-      </svg>
-      <svg class="flight-cloud flight-cloud--b" viewBox="0 0 64 32">
-        <use href="#flight-cloud-art" />
-      </svg>
-      <svg class="flight-cloud flight-cloud--c" viewBox="0 0 64 32">
-        <use href="#flight-cloud-art" />
-      </svg>
-      <svg class="flight-cloud flight-cloud--d" viewBox="0 0 64 32">
-        <use href="#flight-cloud-art" />
-      </svg>
-      <svg class="flight-cloud flight-cloud--e" viewBox="0 0 64 32">
-        <use href="#flight-cloud-art" />
-      </svg>
-      <svg class="flight-cloud flight-cloud--f" viewBox="0 0 64 32">
-        <use href="#flight-cloud-art" />
-      </svg>
-      <svg class="flight-cloud flight-cloud--g" viewBox="0 0 64 32">
-        <use href="#flight-cloud-art" />
-      </svg>
-      <svg class="flight-cloud flight-cloud--h" viewBox="0 0 64 32">
-        <use href="#flight-cloud-art" />
-      </svg>
-      <svg class="flight-aircraft" viewBox="0 0 48 16">
-        <use href="#flight-aircraft-art" />
-      </svg>
-    </div>
+    <dialog
+      class="simulator-dialog"
+      id="simulator-dialog"
+      aria-label="Learn Aircraft flight simulator"
+    >
+      <button class="simulator-close" type="button" aria-label="Close simulator">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="m18 6-12 12M6 6l12 12" />
+        </svg>
+      </button>
+      <iframe
+        class="simulator-frame"
+        data-src="learn-aircraft-simulator.html"
+        title="Learn Aircraft 3D flight simulator"
+        allow="autoplay; fullscreen"
+      ></iframe>
+    </dialog>
   </body>
 </html>

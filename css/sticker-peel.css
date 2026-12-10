@@ -1,0 +1,237 @@
+/* StickerPeel — styles for js/sticker-peel.js.
+   Layout (size, position) belongs to the page; this file only styles the sticker itself. */
+
+.sticker-stage {
+  /* The stage never intercepts the pointer: the script listens on the document and hit-tests the
+     die-cut shape itself, so touch scrolling and text selection behind the sticker keep working. */
+  pointer-events: none;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.sticker-stage:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  outline: 3px solid var(--blue, #1a39b8);
+  outline-offset: 6px;
+}
+
+.sticker-stage > .sticker-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* -------- sticker internals (present once the script has run) -------- */
+
+.sp-root {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--sp-w);
+  height: var(--sp-h);
+  opacity: 0;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  contain: layout style;
+}
+
+.sp-shadow {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 var(--sp-sy, 6px) var(--sp-sb, 14px) rgba(10, 15, 36, var(--sp-sa, 0.16)));
+}
+
+.sp-back {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+/* S×S plane, centred on the sticker, rotated so the crease runs along its x axis. */
+.sp-plane {
+  position: absolute;
+  top: calc((var(--sp-h) - var(--sp-s)) / 2);
+  left: calc((var(--sp-w) - var(--sp-s)) / 2);
+  width: var(--sp-s);
+  height: var(--sp-s);
+}
+
+.sp-layer,
+.sp-upright {
+  position: absolute;
+  inset: 0;
+}
+
+.sp-art,
+.sp-masked {
+  position: absolute;
+  top: calc((var(--sp-s) - var(--sp-h)) / 2);
+  left: calc((var(--sp-s) - var(--sp-w)) / 2);
+  width: var(--sp-w);
+  height: var(--sp-h);
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* The artwork's own alpha channel masks every effect layer, so nothing spills over the die-cut edge. */
+.sp-masked {
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: var(--sp-mask) center / 100% 100% no-repeat;
+  mask: var(--sp-mask) center / 100% 100% no-repeat;
+}
+
+.sp-carrier {
+  position: absolute;
+  top: calc((var(--sp-h) - var(--sp-s)) / 2);
+  left: calc((var(--sp-w) - var(--sp-s)) / 2);
+  width: var(--sp-s);
+  height: var(--sp-s);
+}
+
+.sp-band {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+/* gloss that follows the pointer */
+.sp-sheen-g {
+  position: absolute;
+  top: calc(50% - var(--sp-gr));
+  left: calc(50% - var(--sp-gr));
+  width: calc(var(--sp-gr) * 2);
+  height: calc(var(--sp-gr) * 2);
+  background: radial-gradient(
+    circle closest-side,
+    rgba(255, 255, 255, var(--sp-peak, 0.3)) 0%,
+    rgba(255, 255, 255, var(--sp-mid, 0.08)) 45%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  will-change: transform;
+}
+
+.sp-root[data-finish="holographic"] .sp-sheen {
+  mix-blend-mode: color-dodge;
+}
+
+.sp-root[data-finish="holographic"] .sp-sheen-g {
+  top: 0;
+  width: calc(var(--sp-w) * 0.9);
+  height: 100%;
+  left: calc(5%);
+  background: linear-gradient(
+    105deg,
+    rgba(255, 90, 190, 0) 6%,
+    rgba(255, 90, 190, 0.55) 26%,
+    rgba(90, 210, 255, 0.55) 50%,
+    rgba(255, 238, 120, 0.5) 72%,
+    rgba(255, 238, 120, 0) 94%
+  );
+}
+
+/* one-off gloss sweep after the sticker is pasted down */
+.sp-sweep-g {
+  position: absolute;
+  top: -10%;
+  left: 31%;
+  width: 38%;
+  height: 120%;
+  opacity: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  will-change: transform, opacity;
+}
+
+/* the underside of the lifted flap */
+.sp-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--sp-back, #d9dff5);
+}
+
+.sp-bleed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.1;
+  filter: grayscale(1) contrast(0.9);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* -------- usage hint -------- */
+
+.sp-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  z-index: 4;
+  margin: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 6px 20px rgba(10, 15, 36, 0.18);
+  color: var(--blue, #1a39b8);
+  font:
+    600 11px/1 "Montserrat",
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity 400ms ease,
+    transform 400ms ease;
+}
+
+.sticker-stage.sp-show-hint:not(.sp-used) .sp-hint {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.sp-hint-touch {
+  display: none;
+}
+
+@media not all and (hover: hover) and (pointer: fine) {
+  .sp-hint-fine {
+    display: none;
+  }
+
+  .sp-hint-touch {
+    display: inline;
+  }
+}
+
+/* -------- cursors (set on <html> because the stage itself ignores the pointer) -------- */
+
+html.sp-over {
+  cursor: grab;
+}
+
+html.sp-dragging,
+html.sp-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-hint {
+    transition: none;
+  }
+}
